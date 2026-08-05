@@ -174,7 +174,7 @@
     .path-owner small { color: #aaa9a2; font-size: 10px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
     .path-owner strong { font-size: 20px; line-height: 1.05; }
     .path-owner span { color: var(--orange); font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
-    .path-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; background: var(--ink); }
+    .path-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--ink); }
     .path-node {
       position: relative;
       display: flex;
@@ -516,8 +516,7 @@
       .section-head, .method-head { grid-template-columns: 1fr; }
       .section-head p { max-width: 60ch; }
       .path-row { grid-template-columns: 130px 1fr; }
-      .path-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .path-node:nth-child(2)::after { display: none; }
+      .path-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .shared-flow { grid-template-columns: 130px 1fr 1fr; }
       .career-lanes { gap: 36px; }
       .join-map { grid-template-columns: 1fr 1fr; }
@@ -544,7 +543,6 @@
       .path-steps { grid-template-columns: 1fr; }
       .path-node { min-height: auto; padding: 16px 18px; }
       .path-node:not(:last-child)::after { top: auto; bottom: -7px; right: 50%; transform: translateX(50%) rotate(135deg); }
-      .path-node:nth-child(2)::after { display: block; }
       .shared-flow { grid-template-columns: 1fr; }
       .merge-label { min-height: auto; }
       .shared-stage, .next-stage { min-height: auto; }
@@ -608,7 +606,7 @@
 
       <div data-reveal>
         <div class="flow-label"><span>Zwei berufliche Wege · seit 2024 gemeinsame Verantwortung</span><span>Karriere → Zusammenarbeit → neuer Business Stream</span></div>
-        <div class="path-chart" aria-label="Die beruflichen Wege von Lukas Karge und Lennart Kraft führen 2024 zusammen und anschließend zum neuen Business Stream.">
+        <div class="path-chart" aria-label="Die getrennten beruflichen Wege von Lukas Karge und Lennart Kraft führen ab 2024 in eine gemeinsame Verantwortung und anschließend zum neuen Business Stream.">
           <div class="path-row">
             <div class="path-owner">
               <small>Pfad 01</small>
@@ -619,7 +617,6 @@
               <div class="path-node"><span class="path-year">2010–2017</span><div><strong>Forschung &amp; Systementwicklung</strong><span>TU München</span></div></div>
               <div class="path-node"><span class="path-year">2017–2019</span><div><strong>Computer Vision</strong><span>BMW Group</span></div></div>
               <div class="path-node"><span class="path-year">2019–2024</span><div><strong>AI in der Fahrzeugentwicklung</strong><span>Mercedes-AMG</span></div></div>
-              <div class="path-node"><span class="path-year">Seit 2024</span><div><strong>AI-Plattformen &amp; GenAI</strong><span>Mercedes-Benz Tech Innovation</span></div></div>
             </div>
           </div>
           <div class="path-row">
@@ -632,12 +629,11 @@
               <div class="path-node"><span class="path-year">2019–2021</span><div><strong>Leadership Track</strong><span>Daimler Truck</span></div></div>
               <div class="path-node"><span class="path-year">2022</span><div><strong>CTO/CIO &amp; Open Source</strong><span>Daimler Truck</span></div></div>
               <div class="path-node"><span class="path-year">2022–2024</span><div><strong>Strategie für den Global CIO</strong><span>Mercedes-Benz Mobility</span></div></div>
-              <div class="path-node"><span class="path-year">Seit 2024</span><div><strong>Developer Ecosystem &amp; Open Source</strong><span>Mercedes-Benz Tech Innovation</span></div></div>
             </div>
           </div>
           <div class="shared-flow">
-            <div class="merge-label"><small>Zusammenarbeit</small><strong>Seit 2024</strong></div>
-            <div class="shared-stage"><small>Ergebnisse · 2024–2026</small><strong>Gemeinsame Führung bei MBTI</strong><span>Verantwortung für Teams, Budgets, Plattformen, Communities und Prozessverbesserungen.</span></div>
+            <div class="merge-label"><small>Gemeinsame Verantwortung</small><strong>Seit 2024</strong></div>
+            <div class="shared-stage"><small>Mercedes-Benz Tech Innovation</small><strong>AI-Plattformen, Developer Ecosystem &amp; Open Source</strong><span>Gemeinsame Führung von Teams, Budget und Umsetzung.</span></div>
             <div class="next-stage"><small>Nächster Schritt</small><strong>Neuer Business Stream bei Mercedes-Benz Tech Innovation</strong><span>Prozesse mit Data, AI und Automation verbessern – bei MBTI und im Mercedes-Benz Konzern.</span></div>
           </div>
         </div>
