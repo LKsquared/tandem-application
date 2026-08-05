@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Lukas Karge und Lennart Kraft: ein Tandem für Data, Process Acceleration und AI-gestützte Automatisierung bei Mercedes-Benz.">
+  <meta name="description" content="Lukas Karge und Lennart Kraft: gemeinsame Führungsverantwortung für Data, Process Acceleration und AI-gestützte Automatisierung bei Mercedes-Benz.">
   <meta name="theme-color" content="#171817">
   <title>From Process to Impact — Lukas Karge &amp; Lennart Kraft</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -154,23 +154,76 @@
       text-transform: uppercase;
     }
     .flow-label span:last-child { color: var(--muted); }
-    .hero-flow {
+    .path-chart { border: 2px solid var(--ink); background: var(--ink); }
+    .path-row {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      border: 2px solid var(--ink);
-      background: var(--ink);
+      grid-template-columns: 170px 1fr;
       gap: 2px;
+      background: var(--ink);
     }
-    .hero-flow li {
+    .path-row + .path-row { border-top: 2px solid var(--ink); }
+    .path-owner {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 148px;
+      padding: 20px;
+      color: var(--white);
+      background: var(--ink);
+    }
+    .path-owner small { color: #aaa9a2; font-size: 10px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .path-owner strong { font-size: 20px; line-height: 1.05; }
+    .path-owner span { color: var(--orange); font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .path-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; background: var(--ink); }
+    .path-node {
       position: relative;
-      min-height: 178px;
-      padding: 21px 20px 19px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 148px;
+      padding: 18px;
       background: var(--paper);
     }
-    .hero-flow li::after {
+    .path-node:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -8px;
+      z-index: 3;
+      width: 12px;
+      height: 12px;
+      border-top: 2px solid var(--ink);
+      border-right: 2px solid var(--ink);
+      background: var(--paper);
+      transform: translateY(-50%) rotate(45deg);
+    }
+    .path-year { color: var(--orange); font-size: 10px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .path-node strong { display: block; margin-top: 14px; font-size: clamp(15px, 1.35vw, 19px); line-height: 1.12; }
+    .path-node span:last-child { display: block; margin-top: 7px; color: var(--muted); font-size: 11px; line-height: 1.35; }
+    .shared-flow {
+      display: grid;
+      grid-template-columns: 170px 1.1fr 1.35fr;
+      gap: 2px;
+      margin-top: 2px;
+      background: var(--ink);
+    }
+    .merge-label {
+      display: grid;
+      place-content: center start;
+      padding: 20px;
+      color: var(--white);
+      background: var(--ink);
+    }
+    .merge-label small { color: var(--orange); font-size: 10px; font-weight: 900; letter-spacing: .11em; text-transform: uppercase; }
+    .merge-label strong { margin-top: 7px; font-size: 17px; line-height: 1.1; }
+    .shared-stage {
+      position: relative;
+      min-height: 150px;
+      padding: 20px;
+      color: var(--white);
+      background: #30312e;
+    }
+    .shared-stage::after {
       content: "";
       position: absolute;
       top: 50%;
@@ -180,20 +233,17 @@
       height: 14px;
       border-top: 2px solid var(--ink);
       border-right: 2px solid var(--ink);
-      background: var(--paper);
+      background: #30312e;
       transform: translateY(-50%) rotate(45deg);
     }
-    .hero-flow li:last-child::after { display: none; }
-    .hero-flow li:nth-child(3) { color: var(--white); background: var(--ink); }
-    .hero-flow li:nth-child(3)::after { background: var(--ink); border-color: var(--white); }
-    .hero-flow li:nth-child(4), .hero-flow li:nth-child(5) { background: var(--orange-soft); }
-    .hero-flow li:nth-child(4)::after { background: var(--orange-soft); }
-    .flow-step { display: block; margin-bottom: 28px; color: var(--orange); font-size: 11px; font-weight: 900; letter-spacing: .12em; }
-    .flow-year { display: block; margin-bottom: 5px; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; }
-    .hero-flow li:nth-child(3) .flow-year { color: #a6a59e; }
-    .flow-title { display: block; font-size: clamp(17px, 1.7vw, 24px); font-weight: 900; line-height: 1.08; }
-    .flow-copy { display: block; margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.4; }
-    .hero-flow li:nth-child(3) .flow-copy { color: #c9c7bf; }
+    .shared-stage small, .next-stage small { font-size: 10px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .shared-stage small { color: var(--lime); }
+    .shared-stage strong, .next-stage strong { display: block; margin-top: 24px; font-size: clamp(20px, 2vw, 29px); line-height: 1.05; }
+    .shared-stage span, .next-stage span { display: block; margin-top: 9px; font-size: 12px; line-height: 1.4; }
+    .shared-stage span { color: #c8c7bf; }
+    .next-stage { min-height: 150px; padding: 20px; color: var(--ink); background: var(--orange-soft); }
+    .next-stage small { color: var(--orange); }
+    .next-stage span { color: #6e4b40; }
     .hero-signature {
       display: flex;
       justify-content: space-between;
@@ -465,11 +515,10 @@
       .topbar nav a:not(:last-child) { display: none; }
       .section-head, .method-head { grid-template-columns: 1fr; }
       .section-head p { max-width: 60ch; }
-      .hero-flow { grid-template-columns: 1fr; }
-      .hero-flow li { min-height: auto; padding: 18px 20px; display: grid; grid-template-columns: 52px 100px 1fr; gap: 12px; align-items: center; }
-      .hero-flow li::after { top: auto; bottom: -8px; right: 50%; transform: translateX(50%) rotate(135deg); }
-      .flow-step, .flow-year { margin: 0; }
-      .flow-copy { grid-column: 3; margin-top: 0; }
+      .path-row { grid-template-columns: 130px 1fr; }
+      .path-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .path-node:nth-child(2)::after { display: none; }
+      .shared-flow { grid-template-columns: 130px 1fr 1fr; }
       .career-lanes { gap: 36px; }
       .join-map { grid-template-columns: 1fr 1fr; }
       .input-card:first-child { border-right: 1px solid #4a4b47; }
@@ -490,8 +539,16 @@
       .role-pill { display: flex; width: fit-content; margin: 8px 0 0; }
       .hero { min-height: auto; }
       .hero h1 { font-size: clamp(47px, 15vw, 76px); }
-      .hero-flow li { grid-template-columns: 42px 76px 1fr; }
-      .flow-copy { display: none; }
+      .path-row { grid-template-columns: 1fr; }
+      .path-owner { min-height: auto; gap: 7px; padding: 15px 18px; }
+      .path-steps { grid-template-columns: 1fr; }
+      .path-node { min-height: auto; padding: 16px 18px; }
+      .path-node:not(:last-child)::after { top: auto; bottom: -7px; right: 50%; transform: translateX(50%) rotate(135deg); }
+      .path-node:nth-child(2)::after { display: block; }
+      .shared-flow { grid-template-columns: 1fr; }
+      .merge-label { min-height: auto; }
+      .shared-stage, .next-stage { min-height: auto; }
+      .shared-stage::after { top: auto; bottom: -8px; right: 50%; transform: translateX(50%) rotate(135deg); }
       .hero-signature { flex-direction: column; }
       .hero-signature span:last-child { text-align: left; }
       .section-head h2 { max-width: 12ch; }
@@ -531,13 +588,13 @@
   <header class="shell topbar">
     <a class="brand" href="#start" aria-label="Zum Anfang">
       <span class="brand-mark" aria-hidden="true"></span>
-      <span>LK² · Tandem Application</span>
+      <span>LK² · Joint Leadership Application</span>
     </a>
     <nav aria-label="Seitennavigation">
       <a href="#karrieren">Karrieren</a>
-      <a href="#tandem">Tandem</a>
+      <a href="#tandem">Operating Model</a>
       <a href="#wirkung">Wirkung</a>
-      <a href="#next">Next Scale</a>
+      <a href="#next">New Business Stream</a>
     </nav>
   </header>
 
@@ -546,43 +603,44 @@
       <div class="hero-copy" data-reveal>
         <p class="eyebrow">Mercedes-Benz Tech Innovation <span class="role-pill">Business Stream Lead · J000229024</span></p>
         <h1>From process<br>to <span>impact.</span></h1>
-        <p class="hero-lead">Zwei komplementäre Karrieren. Seit 2024 ein Tandem. Heute ein belastbarer Proof Point dafür, wie <strong>Top-Consulting und Top-Automatisierung</strong> gemeinsam messbaren Business Value erzeugen.</p>
+        <p class="hero-lead">Zwei klar unterscheidbare Kompetenzpfade. Seit 2024 in komplementärer Führungsverantwortung. Gemeinsam verbinden wir <strong>Transformation Consulting, Data, AI und Automation</strong> mit messbarem Business Value.</p>
       </div>
 
       <div data-reveal>
-        <div class="flow-label"><span>Die Story als End-to-End-Prozess</span><span>Vergangenheit → Proof → nächster Hebel</span></div>
-        <ol class="hero-flow" aria-label="Unser gemeinsamer Wertschöpfungsprozess">
-          <li>
-            <span class="flow-step">01 · Input</span>
-            <span class="flow-year">2010–2024</span>
-            <strong class="flow-title">Zwei Karrierepfade</strong>
-            <span class="flow-copy">Deep Tech &amp; AI trifft Business Transformation &amp; Executive Steering.</span>
-          </li>
-          <li>
-            <span class="flow-step">02 · Join</span>
-            <span class="flow-year">2024</span>
-            <strong class="flow-title">Tandem entsteht</strong>
-            <span class="flow-copy">Komplementäre Verantwortung, ein gemeinsames Ergebnis.</span>
-          </li>
-          <li>
-            <span class="flow-step">03 · Proof</span>
-            <span class="flow-year">2024–2026</span>
-            <strong class="flow-title">Value geliefert</strong>
-            <span class="flow-copy">Plattformen, Teams, Community und Prozesse auf Enterprise Scale.</span>
-          </li>
-          <li>
-            <span class="flow-step">04 · Next</span>
-            <span class="flow-year">Mercedes-Benz</span>
-            <strong class="flow-title">Car Generation</strong>
-            <span class="flow-copy">Business Streams verbinden und End-to-End-Werthebel realisieren.</span>
-          </li>
-          <li>
-            <span class="flow-step">05 · Scale</span>
-            <span class="flow-year">Konzernweit</span>
-            <strong class="flow-title">Produktion &amp; R&amp;D</strong>
-            <span class="flow-copy">Wiederverwendbare Lösungen statt isolierter Einmalprojekte.</span>
-          </li>
-        </ol>
+        <div class="flow-label"><span>Zwei Kompetenzpfade · eine gemeinsame Verantwortung</span><span>Experience → Shared Accountability → New Business Stream</span></div>
+        <div class="path-chart" aria-label="Die getrennten Karrierepfade von Lukas Karge und Lennart Kraft führen 2024 in ein gemeinsames Operating Model und anschließend in den neuen Business Stream.">
+          <div class="path-row">
+            <div class="path-owner">
+              <small>Pfad 01</small>
+              <strong>Dr. Lukas<br>Karge</strong>
+              <span>Technology &amp; Engineering</span>
+            </div>
+            <div class="path-steps">
+              <div class="path-node"><span class="path-year">2010–2017</span><div><strong>Research &amp; Systems</strong><span>TU München</span></div></div>
+              <div class="path-node"><span class="path-year">2017–2019</span><div><strong>Computer Vision</strong><span>BMW Group</span></div></div>
+              <div class="path-node"><span class="path-year">2019–2024</span><div><strong>AI in R&amp;D</strong><span>Mercedes-AMG</span></div></div>
+              <div class="path-node"><span class="path-year">Seit 2024</span><div><strong>AI Platforms &amp; GenAI</strong><span>Mercedes-Benz Tech Innovation</span></div></div>
+            </div>
+          </div>
+          <div class="path-row">
+            <div class="path-owner">
+              <small>Pfad 02</small>
+              <strong>Lennart<br>Kraft</strong>
+              <span>Business &amp; Transformation</span>
+            </div>
+            <div class="path-steps">
+              <div class="path-node"><span class="path-year">2019–2021</span><div><strong>Leadership Track</strong><span>Daimler Truck</span></div></div>
+              <div class="path-node"><span class="path-year">2022</span><div><strong>CTO/CIO &amp; FOSS</strong><span>Daimler Truck</span></div></div>
+              <div class="path-node"><span class="path-year">2022–2024</span><div><strong>Global CIO Transformation</strong><span>Mercedes-Benz Mobility</span></div></div>
+              <div class="path-node"><span class="path-year">Seit 2024</span><div><strong>Developer Ecosystem</strong><span>Mercedes-Benz Tech Innovation</span></div></div>
+            </div>
+          </div>
+          <div class="shared-flow">
+            <div class="merge-label"><small>Gemeinsamer Pfad</small><strong>Seit 2024</strong></div>
+            <div class="shared-stage"><small>Track Record · 2024–2026</small><strong>Komplementäre Führung auf Enterprise Scale</strong><span>Organisation, Plattformen, Automation, Community und messbarer Prozess-Value.</span></div>
+            <div class="next-stage"><small>Nächster Verantwortungsrahmen</small><strong>Neuer Business Stream bei Mercedes-Benz Tech Innovation</strong><span>Data &amp; Process Acceleration als konzernweit anschlussfähige Transformation Capability.</span></div>
+          </div>
+        </div>
       </div>
 
       <div class="hero-signature" data-reveal>
@@ -595,8 +653,8 @@
       <div class="shell">
         <div class="section-head" data-reveal>
           <div>
-            <span class="section-no">01 · BEFORE THE JOIN</span>
-            <h2>Zwei Wege. Ein gemeinsamer Zielpunkt.</h2>
+            <span class="section-no">01 · EXPERIENCE BASE</span>
+            <h2>Zwei komplementäre Kompetenzprofile.</h2>
           </div>
           <p>High-level aus unseren CVs: Lukas baut Systeme vom Forschungsalgorithmus bis zur Enterprise-AI-Plattform. Lennart baut Organisationen vom Leadership Track bis zur CIO-geführten Transformation.</p>
         </div>
@@ -675,27 +733,27 @@
       <div class="shell">
         <div class="section-head" data-reveal>
           <div>
-            <span class="section-no">02 · THE JOIN</span>
-            <h2>2024: Aus zwei Profilen wird ein Delivery-System.</h2>
+            <span class="section-no">02 · OPERATING MODEL SINCE 2024</span>
+            <h2>Gemeinsame Ergebnisverantwortung. Klare fachliche Führung.</h2>
           </div>
-          <p>Kein Doppel an der Spitze, sondern ein bewusstes Operating Model: klare Domänen, gemeinsamer Kontext, gemeinsame Verantwortung und jederzeitige Vertretbarkeit.</p>
+          <p>Das Operating Model verbindet klare Zuständigkeiten mit gemeinsamer Zielverantwortung, abgestimmten Entscheidungen und belastbarer gegenseitiger Vertretung.</p>
         </div>
 
         <div class="join-map" data-reveal>
           <article class="input-card">
-            <span class="input-name">Lukas · Technology Engine</span>
+            <span class="input-name">Lukas · Technology &amp; Delivery</span>
             <div>
               <h3>AI, Plattformen &amp; Engineering Delivery</h3>
               <p>Vom technischen Zielbild über Architektur und Teams bis zum produktiven System.</p>
             </div>
           </article>
-          <div class="join-core" aria-label="Zusammenschluss im Jahr 2024">
-            <small>Join Point</small>
+          <div class="join-core" aria-label="Gemeinsame Führungsverantwortung seit 2024">
+            <small>Shared Accountability</small>
             <strong>2024</strong>
-            <span>One tandem · one outcome</span>
+            <span>Complementary leadership model</span>
           </div>
           <article class="input-card">
-            <span class="input-name">Lennart · Value Engine</span>
+            <span class="input-name">Lennart · Value &amp; Transformation</span>
             <div>
               <h3>Business, Organisation &amp; Transformation</h3>
               <p>Vom Value Case über Stakeholder und Portfolio bis zur nachhaltigen Adoption.</p>
@@ -704,11 +762,11 @@
         </div>
 
         <div class="value-chain" aria-label="Gemeinsamer Wertschöpfungsprozess">
-          <article data-reveal><h3>Business Pain verstehen</h3><p>Probleme mit den Menschen im Prozess präzise machen.</p></article>
-          <article data-reveal><h3>Value Case schärfen</h3><p>Kosten, Durchlaufzeit, Qualität und Skalierung quantifizieren.</p></article>
-          <article data-reveal><h3>Prozess neu designen</h3><p>End-to-End statt bestehende Brüche nur zu digitalisieren.</p></article>
-          <article data-reveal><h3>Automatisieren</h3><p>AI, Data und Workflow-Plattformen produktiv integrieren.</p></article>
-          <article data-reveal><h3>Adoption &amp; Scale</h3><p>Verantwortung verankern, befähigen, messen und wiederverwenden.</p></article>
+          <article data-reveal><h3>Wertpotenzial erfassen</h3><p>Prozess, Nutzerbedarf, Datenlage und Ausgangs-KPIs gemeinsam verstehen.</p></article>
+          <article data-reveal><h3>Business Case priorisieren</h3><p>Kosten, Durchlaufzeit, Qualität und Skalierbarkeit bewerten.</p></article>
+          <article data-reveal><h3>End-to-End neu gestalten</h3><p>Schnittstellen und Medienbrüche gezielt aus dem Prozess entfernen.</p></article>
+          <article data-reveal><h3>Data, AI &amp; Automation umsetzen</h3><p>Technologie, Architektur und Workflow-Plattformen produktiv integrieren.</p></article>
+          <article data-reveal><h3>Adoption &amp; Skalierung</h3><p>Verantwortung, Befähigung, KPI-Steuerung und Wiederverwendung verankern.</p></article>
         </div>
       </div>
     </section>
@@ -717,7 +775,7 @@
       <div class="shell">
         <div class="section-head" data-reveal>
           <div>
-            <span class="section-no">03 · PROOF 2024–2026</span>
+            <span class="section-no">03 · TRACK RECORD 2024–2026</span>
             <h2>Die letzten zwei Jahre: Wirkung auf Enterprise Scale.</h2>
           </div>
           <p>Gemeinsam haben wir nicht nur Initiativen beraten, sondern Organisation, Plattformen und Adoption verantwortet. Das Ergebnis ist sichtbar und messbar.</p>
@@ -756,43 +814,43 @@
       <div class="shell">
         <div class="section-head" data-reveal>
           <div>
-            <span class="section-no">04 · NEXT VALUE SYSTEM</span>
-            <h2>Der nächste Hebel: Mercedes-Benz Car Generation.</h2>
+            <span class="section-no">04 · NEW BUSINESS STREAM</span>
+            <h2>Der nächste Schritt: Data &amp; Process Acceleration bei Mercedes-Benz Tech Innovation.</h2>
           </div>
-          <p>Wir übertragen den bewiesenen Mechanismus auf die Prozesse mit dem größten Wertpotenzial – cross-funktional über Business Streams hinweg und mit Wirkung über die Organisation hinaus.</p>
+          <p>Der neue Business Stream wird zur zentralen Transformation Capability: Er identifiziert Wertpotenziale, liefert produktive Lösungen und skaliert erfolgreiche Patterns innerhalb von MBTI und in den Mercedes-Benz Konzern.</p>
         </div>
 
         <div class="future-map" data-reveal>
-          <div class="future-banner"><span>Demand &amp; Business Pain</span><span>Cross-functional by design</span></div>
+          <div class="future-banner"><span>Opportunity Portfolio across Mercedes-Benz</span><span>Cross-functional by design</span></div>
           <div class="domain-grid">
             <article class="domain">
-              <span class="domain-no">01 · INSIDE CAR GENERATION</span>
-              <h3>Business Streams</h3>
-              <p>Transparenz über End-to-End-Prozesse schaffen, Doppelarbeit entfernen und Werthebel streamübergreifend priorisieren.</p>
+              <span class="domain-no">01 · WITHIN MBTI</span>
+              <h3>MBTI Business Streams</h3>
+              <p>End-to-End-Prozesse über bestehende Stream-Grenzen hinweg verbessern und gemeinsame Data- und Automation-Patterns etablieren.</p>
               <div class="domain-tags"><span>Value Backlog</span><span>Operating Model</span><span>Data Flows</span></div>
             </article>
             <article class="domain">
-              <span class="domain-no">02 · INTO OPERATIONS</span>
-              <h3>Produktion</h3>
-              <p>Wiederkehrende Wissens- und Steuerungsarbeit automatisieren – näher an Qualität, Geschwindigkeit und stabiler Ausführung.</p>
-              <div class="domain-tags"><span>Quality</span><span>Operations</span><span>Productivity</span></div>
+              <span class="domain-no">02 · ACROSS THE VALUE CHAIN</span>
+              <h3>Mercedes-Benz Wertstrom</h3>
+              <p>Werthebel entlang des gesamten Fahrzeug- und Kundenlebenszyklus erschließen – R&amp;D und Produktion sind dabei zwei mögliche Felder unter mehreren.</p>
+              <div class="domain-tags"><span>R&amp;D</span><span>Produktion</span><span>Sales</span><span>Aftersales</span><span>Mobility</span></div>
             </article>
             <article class="domain">
-              <span class="domain-no">03 · INTO ENGINEERING</span>
-              <h3>R&amp;D</h3>
-              <p>Engineering-Prozesse über Anforderungen, Wissen, Test und Freigabe hinweg daten- und AI-gestützt beschleunigen.</p>
-              <div class="domain-tags"><span>Requirements</span><span>Validation</span><span>Knowledge</span></div>
+              <span class="domain-no">03 · ACROSS THE ENTERPRISE</span>
+              <h3>Corporate &amp; Group Functions</h3>
+              <p>Wissens-, Entscheidungs- und Steuerungsprozesse dort beschleunigen, wo wiederkehrender Aufwand und konzernweiter Reuse den größten Hebel erzeugen.</p>
+              <div class="domain-tags"><span>Finance</span><span>Procurement</span><span>HR</span><span>Legal</span><span>IT</span></div>
             </article>
           </div>
 
           <div class="engine">
             <div class="engine-title">
-              <small>Transformation Engine</small>
-              <h3>Top-Consulting × Top-Automation</h3>
+              <small>New Business Stream</small>
+              <h3>Transformation Consulting × Data &amp; Automation Engineering</h3>
             </div>
             <div class="engine-copy">
               <article>
-                <h3>Unser Tandem</h3>
+                <h3>Joint Leadership</h3>
                 <p>Business Value, Executive Alignment und Organisation treffen auf AI, Architektur, Plattformen und Engineering Delivery.</p>
               </article>
               <article>
@@ -803,31 +861,31 @@
           </div>
 
           <div class="scale-out" aria-label="Zielgrößen der Transformation">
-            <div class="outcome"><small>Output 01</small><strong>Kosten runter</strong></div>
-            <div class="outcome"><small>Output 02</small><strong>Durchlaufzeit runter</strong></div>
-            <div class="outcome"><small>Output 03</small><strong>Qualität &amp; Produktivität rauf</strong></div>
-            <div class="outcome"><small>Output 04</small><strong>Reuse konzernweit</strong></div>
+            <div class="outcome"><small>Output 01</small><strong>Kosteneffizienz steigern</strong></div>
+            <div class="outcome"><small>Output 02</small><strong>Durchlaufzeiten verkürzen</strong></div>
+            <div class="outcome"><small>Output 03</small><strong>Qualität &amp; Produktivität erhöhen</strong></div>
+            <div class="outcome"><small>Output 04</small><strong>Reuse konzernweit ermöglichen</strong></div>
           </div>
         </div>
 
         <div class="method" data-reveal>
           <div class="method-head">
-            <h3>So würden wir das Problem lösen.</h3>
-            <p>Klein genug starten, um schnell zu liefern. Systematisch genug arbeiten, um nicht beim Piloten stehenzubleiben. Jeder Schritt hat ein messbares Exit-Kriterium.</p>
+            <h3>Unser Vorgehen: vom Opportunity Portfolio zur skalierten Capability.</h3>
+            <p>Gezielt starten, um schnell messbaren Nutzen zu liefern. Systematisch arbeiten, um erfolgreiche Lösungen anschließend über Funktionen und Bereiche hinweg wiederzuverwenden.</p>
           </div>
           <ol class="delivery-loop">
-            <li><h3>Value Discovery</h3><p>Prozesse, Pain Points, Datenlage und KPI-Baseline erfassen.</p></li>
+            <li><h3>Value Discovery</h3><p>Prozesse, Wertpotenziale, Datenlage und KPI-Baseline erfassen.</p></li>
             <li><h3>Priorisieren</h3><p>Value × Machbarkeit × Skalierbarkeit in ein klares Backlog übersetzen.</p></li>
-            <li><h3>Lighthouse</h3><p>Mit Business, IT und Nutzenden einen produktiven Use Case liefern.</p></li>
-            <li><h3>Platformize</h3><p>Patterns, Governance und Komponenten wiederverwendbar machen.</p></li>
-            <li><h3>Scale &amp; Measure</h3><p>Roll-out, Enablement und KPI-Cockpit in die Linie überführen.</p></li>
+            <li><h3>Lighthouse umsetzen</h3><p>Mit Business, IT und Nutzenden einen produktiven Use Case liefern.</p></li>
+            <li><h3>Standardisieren</h3><p>Patterns, Governance und Komponenten wiederverwendbar machen.</p></li>
+            <li><h3>Skalieren &amp; steuern</h3><p>Roll-out, Enablement und KPI-Cockpit in die Linie überführen.</p></li>
           </ol>
         </div>
 
         <div class="tandem-split" data-reveal>
           <article class="tandem-role">
             <small>Lennart · Lead Value &amp; Transformation</small>
-            <h3>Aus Business Pain wird ein tragfähiger Value Case.</h3>
+            <h3>Aus einer Business-Anforderung wird ein tragfähiger Value Case.</h3>
             <p>Stakeholder, Portfolio, Business Case, Operating Model, Adoption und Executive Steering.</p>
           </article>
           <article class="tandem-role">
@@ -841,12 +899,12 @@
 
     <section class="closing">
       <div class="shell closing-inner" data-reveal>
-        <p class="eyebrow">One tandem · one accountable outcome</p>
-        <h2>Prozesse sehen.<br><span>Value heben.</span><br>Scale bauen.</h2>
+        <p class="eyebrow">Joint leadership · one accountable outcome</p>
+        <h2>Prozesse verstehen.<br><span>Wert realisieren.</span><br>Skalierung ermöglichen.</h2>
         <div class="closing-row">
           <p><strong>Wir verbinden die zwei Fähigkeiten, die Transformation erfolgreich machen:</strong> die richtigen Probleme im Business zu finden – und die Lösung technisch, organisatorisch und wirtschaftlich bis in die Wirkung zu bringen.</p>
           <div class="closing-meta">
-            <span>Bewerbung als Tandem</span>
+            <span>Gemeinsame Bewerbung</span>
             <strong>Lukas Karge × Lennart Kraft</strong>
             <div>Business Stream Lead · Mercedes-Benz Tech Innovation</div>
           </div>
