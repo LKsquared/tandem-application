@@ -26,30 +26,20 @@ document.querySelectorAll('[data-image-placeholder] img').forEach((image) => {
   });
 });
 
-// The CV lanes intentionally use the opposite portrait pairing from the hero.
-const cvPortraits = document.querySelectorAll('.timeline-avatar');
-if (cvPortraits.length >= 2) {
-  const firstImage = cvPortraits[0].querySelector('img');
-  const secondImage = cvPortraits[1].querySelector('img');
-  const firstSrc = firstImage.getAttribute('src');
-  const firstAlt = firstImage.getAttribute('alt');
-  const firstName = cvPortraits[0].dataset.imagePlaceholder;
-  firstImage.setAttribute('src', secondImage.getAttribute('src'));
-  firstImage.setAttribute('alt', secondImage.getAttribute('alt'));
-  cvPortraits[0].dataset.imagePlaceholder = cvPortraits[1].dataset.imagePlaceholder;
-  secondImage.setAttribute('src', firstSrc);
-  secondImage.setAttribute('alt', firstAlt);
-  cvPortraits[1].dataset.imagePlaceholder = firstName;
-}
-
 const tandemTimelines = document.querySelector('.timelines');
 const tandemPoints = document.querySelectorAll('.tandem-point');
 const tandemConnector = document.querySelector('.cv-tandem-connector');
 const tandemDesktop = window.matchMedia('(min-width: 1051px)');
 
 const positionTandemConnector = () => {
-  if (!tandemTimelines || !tandemConnector || tandemPoints.length !== 2 || !tandemDesktop.matches) {
+  if (!tandemTimelines || !tandemConnector || tandemPoints.length !== 2) {
     tandemTimelines?.classList.remove('tandem-connected');
+    return;
+  }
+
+  if (!tandemDesktop.matches) {
+    tandemPoints.forEach((point) => point.style.removeProperty('margin-top'));
+    tandemTimelines.classList.remove('tandem-connected');
     return;
   }
 
@@ -67,13 +57,34 @@ const positionTandemConnector = () => {
     return { left, top, width: element.offsetWidth, height: element.offsetHeight };
   };
 
+  const naturalPointTops = Array.from(tandemPoints, (point) => {
+    const previousBullet = point.previousElementSibling;
+    const previousBox = layoutBox(previousBullet);
+    const listGap = Number.parseFloat(getComputedStyle(point.parentElement).rowGap) || 0;
+    return previousBox.top + previousBox.height + listGap;
+  });
+  const sharedPointTop = Math.max(...naturalPointTops);
+
+  tandemPoints.forEach((point, index) => {
+    const requiredMargin = Math.max(0, sharedPointTop - naturalPointTops[index]);
+    const nextMargin = `${requiredMargin}px`;
+    if (point.style.marginTop !== nextMargin) point.style.marginTop = nextMargin;
+  });
+
   const leftText = tandemPoints[0].querySelector('span:last-child');
   const rightText = tandemPoints[1].querySelector('span:last-child');
-  const leftBox = layoutBox(leftText);
-  const rightBox = layoutBox(rightText);
-  const left = leftBox.left + leftBox.width + 10;
-  const right = rightBox.left - 10;
-  const top = ((leftBox.top + leftBox.height / 2) + (rightBox.top + rightBox.height / 2)) / 2;
+  const timelinesRect = tandemTimelines.getBoundingClientRect();
+  const leftBox = leftText.getBoundingClientRect();
+  const rightBox = rightText.getBoundingClientRect();
+  const leftPointBox = tandemPoints[0].getBoundingClientRect();
+  const rightPointBox = tandemPoints[1].getBoundingClientRect();
+  const leftLineHeight = Number.parseFloat(getComputedStyle(tandemPoints[0]).lineHeight);
+  const rightLineHeight = Number.parseFloat(getComputedStyle(tandemPoints[1]).lineHeight);
+  const left = leftBox.right - timelinesRect.left + 10;
+  const right = rightBox.left - timelinesRect.left - 10;
+  const leftLineCenter = leftPointBox.top - timelinesRect.top + leftLineHeight / 2;
+  const rightLineCenter = rightPointBox.top - timelinesRect.top + rightLineHeight / 2;
+  const top = (leftLineCenter + rightLineCenter) / 2;
 
   if (right <= left) {
     tandemTimelines.classList.remove('tandem-connected');
@@ -90,6 +101,13 @@ requestAnimationFrame(positionTandemConnector);
 window.addEventListener('load', positionTandemConnector);
 window.addEventListener('resize', positionTandemConnector, { passive: true });
 tandemDesktop.addEventListener('change', positionTandemConnector);
+document.fonts?.ready.then(positionTandemConnector);
+
+document.querySelectorAll('.timeline[data-reveal]').forEach((timeline) => {
+  timeline.addEventListener('transitionend', (event) => {
+    if (event.target === timeline) positionTandemConnector();
+  });
+});
 
 if ('ResizeObserver' in window && tandemTimelines) {
   const tandemResizeObserver = new ResizeObserver(positionTandemConnector);

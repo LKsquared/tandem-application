@@ -16,8 +16,8 @@ Then visit `http://localhost:8000`.
 
 The current repository assets are referenced from the root using relative paths:
 
-- `lukas_profile_green_v2.png`
-- `lennart_profile_green_v2.png`
+- `lukas-portrait-blue.png`
+- `lennart-portrait-blue.png`
 - `Lukas-Karge-CV.pdf`
 - `Lennart-Kraft-CV.pdf`
 - `favicon.svg`
@@ -35,6 +35,6 @@ All site links use relative paths, so the page also works when hosted below a re
 
 ## Design and content updates
 
-The acid-green accent is controlled globally by `--accent` in `styles.css`.
+The electric-blue accent is controlled globally by `--accent` in `styles.css`; signal red is intentionally limited to a small header detail.
 
 Page copy is structured in semantic sections in `index.html`: hero, profile, impact, business stream, experience, and footer. Styling and responsive behavior live in `styles.css`; scroll reveal, image fallbacks, mobile navigation, and progress behavior live in `script.js`.
